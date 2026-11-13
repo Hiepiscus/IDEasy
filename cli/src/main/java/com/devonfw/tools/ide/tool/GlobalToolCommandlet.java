@@ -153,8 +153,12 @@ public abstract class GlobalToolCommandlet extends AbstractToolCommandlet {
         boolean newInstallation = runWithPackageManager(request.isSilent(), commands, NativePackageAction.INSTALL);
 
         VersionIdentifier installedVersion = getInstalledVersion();
-        Path rootDir = getInstallationPath(getConfiguredEdition(), installedVersion);
+        if ((installedVersion == null) && !newInstallation) {
+          throw new CliException("Could not install " + this.tool + " on this system: no supported package "
+              + "manager could install it and none is currently installed. Please install it manually.");
+        }
 
+        Path rootDir = getInstallationPath(getConfiguredEdition(), installedVersion);
         return createToolInstallation(rootDir, installedVersion, newInstallation, request.getProcessContext(),
             request.isAdditionalInstallation());
       }
