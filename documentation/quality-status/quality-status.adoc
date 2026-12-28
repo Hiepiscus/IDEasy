@@ -20,7 +20,7 @@ image::quality-status-images/issue-assignment.svg[Pie chart: assigned vs unassig
 image::quality-status-images/issue-types.svg[Pie chart: issue type distribution,width=100%]
 
 
-_Generated: 2026-12-21 13:58 UTC_
+_Generated: 2026-12-28 15:20 UTC_
 
 
 == Operating System Status Files
@@ -29,7 +29,7 @@ Issues are assigned to operating systems based on their labels:
 `windows`, `linux`, or `macOS`.
 
 Issues without an operating system label are treated as cross-platform.
-*A total of 192 cross-platform issues* are documented centrally in this document and are therefore not repeated in the operating system specific files.
+*A total of 195 cross-platform issues* are documented centrally in this document and are therefore not repeated in the operating system specific files.
 
 The detailed tool status is split into one generated file per operating system.
 
@@ -58,11 +58,25 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 | Issue | Summary
 2+^a| [[cross-platform-0-10-days]] *0-10 days*
 
+| link:https://github.com/devonfw/IDEasy/issues/3014[#3014]
+| pycharm not working in fresh python project
+
+| link:https://github.com/devonfw/IDEasy/issues/3013[#3013]
+| Remove width & height test from LogoAssetResourceTest
+
+| link:https://github.com/devonfw/IDEasy/issues/3010[#3010]
+| Introduce Fluent Builder Pattern in `NativePackage.java`
+
+| link:https://github.com/devonfw/IDEasy/issues/3007[#3007]
+| Create a Basic Navigation Tab before fully implementing the GUI Dashboard Tab
+
 | link:https://github.com/devonfw/IDEasy/issues/3006[#3006]
 | Create KiroUrlUpdater
 
 | link:https://github.com/devonfw/IDEasy/issues/3005[#3005]
 | Integrate kiro CLI
+
+2+^a| [[cross-platform-11-30-days]] *11-30 days*
 
 | link:https://github.com/devonfw/IDEasy/issues/3000[#3000]
 | ideasy: CPU ISA level is lower than required
@@ -72,8 +86,6 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 
 | link:https://github.com/devonfw/IDEasy/issues/2996[#2996]
 | ideasy fails with no argument: Unknown command "«end»"
-
-2+^a| [[cross-platform-11-30-days]] *11-30 days*
 
 | link:https://github.com/devonfw/IDEasy/issues/2983[#2983]
 | Gralde support is unable to determine project version
@@ -141,6 +153,8 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 | link:https://github.com/devonfw/IDEasy/issues/2943[#2943]
 | Allow filter of console logs
 
+2+^a| [[cross-platform-31-60-days]] *31-60 days*
+
 | link:https://github.com/devonfw/IDEasy/issues/2936[#2936]
 | Install Ansible collections via IDEasy
 
@@ -164,8 +178,6 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 
 | link:https://github.com/devonfw/IDEasy/issues/2919[#2919]
 | python: only create the per-project .venv when IDEasy actually installs a packa…
-
-2+^a| [[cross-platform-31-60-days]] *31-60 days*
 
 | link:https://github.com/devonfw/IDEasy/issues/2915[#2915]
 | Consider giving user-feedback from auto-completion
@@ -308,10 +320,10 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 | link:https://github.com/devonfw/IDEasy/issues/2772[#2772]
 | Create Figma proposal for improved tab styling
 
+2+^a| [[cross-platform-61-90-days]] *61-90 days*
+
 | link:https://github.com/devonfw/IDEasy/issues/2752[#2752]
 | Introduce a reusable DurationProperty for duration-based commandlet options
-
-2+^a| [[cross-platform-61-90-days]] *61-90 days*
 
 | link:https://github.com/devonfw/IDEasy/issues/2720[#2720]
 | Design: Add commandlet execution user interface
@@ -324,9 +336,6 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 
 | link:https://github.com/devonfw/IDEasy/issues/2713[#2713]
 | GUI Desktop/Start Menu Shortcuts are not removed on IDEasy uninstall
-
-| link:https://github.com/devonfw/IDEasy/issues/2712[#2712]
-| kotlinc-native url-updater misses all versions since Kotlin 2.0 (assets renamed…
 
 | link:https://github.com/devonfw/IDEasy/issues/2704[#2704]
 | Global tool commandlet cannot run outside of project
@@ -391,6 +400,8 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 | link:https://github.com/devonfw/IDEasy/issues/2583[#2583]
 | Extract shared commandlet API into interface
 
+2+^a| [[cross-platform-90plus-days]] *90+ days*
+
 | link:https://github.com/devonfw/IDEasy/issues/2571[#2571]
 | ide vscode fails and leaves plugins that are never reinstalled when VSCode is u…
 
@@ -414,8 +425,6 @@ image::quality-status-images/functional-labels.svg[Bar chart: most common functi
 
 | link:https://github.com/devonfw/IDEasy/issues/2528[#2528]
 | Simplify GitContext test infrastructure by consolidating mocks
-
-2+^a| [[cross-platform-90plus-days]] *90+ days*
 
 | link:https://github.com/devonfw/IDEasy/issues/2527[#2527]
 | Cleanup of IDEasy title not properly shown on macOS

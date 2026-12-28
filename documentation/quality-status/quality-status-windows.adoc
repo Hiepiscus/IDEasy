@@ -9,19 +9,24 @@ Automatically generated open issue overview for Windows.
 
 link:quality-status.adoc[Back to overview]
 
-*Total Issues:* 205
+*Total Issues:* 209
 
-* OS-specific: 12
+* OS-specific: 13
 
 * Multi-OS: 1
 
-* Cross-platform: 192
+* Cross-platform: 195
 
 == Windows Specific Issues
 
 [%header, cols="^1,7"]
 |===
 | Issue | Summary
+2+^| *0-10 days*
+
+| link:https://github.com/devonfw/IDEasy/issues/3015[#3015]
+| Support Pycharm for arm64 on Windows
+
 2+^| *11-30 days*
 
 | link:https://github.com/devonfw/IDEasy/issues/2985[#2985]
@@ -37,6 +42,8 @@ link:quality-status.adoc[Back to overview]
 
 | link:https://github.com/devonfw/IDEasy/issues/2892[#2892]
 | Git Bash window title intermittently fails to update on directory changes
+
+2+^| *61-90 days*
 
 | link:https://github.com/devonfw/IDEasy/issues/2753[#2753]
 | Install script blocked by MS Defender on windows when installing via git bash s…

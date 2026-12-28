@@ -9,13 +9,13 @@ Automatically generated open issue overview for macOS.
 
 link:quality-status.adoc[Back to overview]
 
-*Total Issues:* 195
+*Total Issues:* 198
 
 * OS-specific: 2
 
 * Multi-OS: 1
 
-* Cross-platform: 192
+* Cross-platform: 195
 
 == macOS Specific Issues
 
