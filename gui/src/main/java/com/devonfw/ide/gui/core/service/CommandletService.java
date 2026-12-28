@@ -78,10 +78,10 @@ public class CommandletService {
 
     this.preLaunchAction.run();
 
-    Task<Void> commandletTask = runCommandletTask(args);
-
     this.guiLogListener = new IdeGuiLogListener(guiStateManager.getEventBus());
     this.guiOutputListener = new GuiOutputListener(guiStateManager.getEventBus());
+
+    Task<Void> commandletTask = runCommandletTask(args);
 
     Thread commandletThread = new Thread(commandletTask);
     commandletThread.setDaemon(true);
@@ -90,13 +90,11 @@ public class CommandletService {
 
   private Task<Void> runCommandletTask(String... args) {
     final String commandlet = args.length > 0 ? args[0] : "";
-
-    try (ProgressBarTask task = (ProgressBarTask) this.guiStateManager.getCurrentContext()
-        .newProgressBarIndeterminate("Starting " + commandlet)) {
-      Task<Void> commandletTask = new Task<>() {
-        @Override
-        protected Void call() {
-
+    Task<Void> commandletTask = new Task<>() {
+      @Override
+      protected Void call() {
+        try (ProgressBarTask task = (ProgressBarTask) CommandletService.this.guiStateManager.getCurrentContext()
+            .newProgressBarIndeterminate("Starting " + commandlet)) {
           try {
             IdeStartContextImpl startContext = new IdeStartContextImpl(IdeLogLevel.INFO, guiLogListener);
             Path workspacePath = guiStateManager.getCurrentContext().getWorkspacePath();
@@ -106,7 +104,7 @@ public class CommandletService {
 
             AbstractCommandlet cmd = context.getCommandletManager().getCommandlet(commandlet);
             if (cmd == null) {
-              LOG.error("Unknown commandlet: {}", commandlet);
+              failCommandlet(commandlet, "Unknown commandlet: " + commandlet);
               return null;
             }
             CliArguments cliArguments = new CliArguments(args);
@@ -115,32 +113,29 @@ public class CommandletService {
             }
             ValidationResult applyResult = context.apply(cliArguments, cmd);
             if (!applyResult.isValid()) {
-              LOG.error(applyResult.getErrorMessage());
+              failCommandlet(commandlet, applyResult.getErrorMessage());
               return null;
             }
             ValidationResult result = cmd.validate();
             if (!result.isValid()) {
-              LOG.error(result.getErrorMessage());
+              failCommandlet(commandlet, result.getErrorMessage());
               return null;
             }
             configureExecutionDirectory(cmd, workspacePath);
             cmd.run();
             LOG.info("Commandlet {} completed successfully.", commandlet);
           } catch (Exception e) {
-            guiLogListener.flushAndEndBuffering();
-            LOG.error("Failed to run commandlet {}: {}", commandlet, e.getMessage(), e);
+            failCommandlet(commandlet, "Failed to run commandlet " + commandlet + ": " + e.getMessage());
+            LOG.error("Full stack trace for commandlet {}", commandlet, e);
           }
           return null;
         }
-      };
+      }
+    };
 
-      commandletTask.setOnFailed(_ -> Platform.runLater(() -> {
-        task.close();
-        new IdeDialog(AlertType.ERROR, "Error occurred while launching " + commandlet).showAndWait();
-      }));
-      commandletTask.setOnSucceeded(_ -> Platform.runLater(task::close));
-      return commandletTask;
-    }
+    commandletTask.setOnFailed(_ -> Platform.runLater(() -> new IdeDialog(AlertType.ERROR,
+        "Error occurred while launching " + commandlet).showAndWait()));
+    return commandletTask;
   }
 
   private void configureExecutionDirectory(AbstractCommandlet cmd, Path workspacePath) {
@@ -170,5 +165,11 @@ public class CommandletService {
   private static boolean isIgnored(Path dir) {
     String name = dir.getFileName().toString();
     return name.startsWith(".") || "node_modules".equals(name) || "target".equals(name);
+  }
+
+  private void failCommandlet(String commandlet, String message) {
+    guiLogListener.flushAndEndBuffering();
+    LOG.error(message);
+    Platform.runLater(() -> new IdeDialog(AlertType.ERROR, "Error while running " + commandlet + ": " + message).showAndWait());
   }
 }
