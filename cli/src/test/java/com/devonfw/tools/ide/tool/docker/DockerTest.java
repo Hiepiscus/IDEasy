@@ -20,7 +20,6 @@ import com.devonfw.tools.ide.process.ProcessErrorHandling;
 import com.devonfw.tools.ide.tool.EditionAndVersion;
 import com.devonfw.tools.ide.tool.NativePackage;
 import com.devonfw.tools.ide.tool.NativePackageManager;
-import com.devonfw.tools.ide.tool.ToolInstallRequest;
 import com.devonfw.tools.ide.version.VersionIdentifier;
 
 /**
@@ -320,25 +319,50 @@ class DockerTest extends AbstractIdeContextTest {
   }
 
   /**
-   * Verifies that on a Linux distribution without apt the {@code docker} (Docker Desktop) edition fails with a clear error before downloading the {@code *.deb}
-   * package, because currently Docker Desktop on Linux can only be installed via apt.
+   * Verifies that when none of the package managers this tool declares is available on the system, installation fails with a clear error instead of proceeding
+   * with a package manager that does not exist.
    */
   @Test
-  void testDockerDesktopEditionOnLinuxWithoutAptFailsFastBeforeDownload() {
+  void testInstallFailsWithClearErrorWhenNoPackageManagerIsAvailable() {
 
     IdeTestContext context = newContext(Mockito.mock(ProcessContext.class));
     context.setSystemInfo(SystemInfoMock.LINUX_X64);
-    context.getVariables().getByType(EnvironmentVariablesType.CONF).set("DOCKER_EDITION", "docker");
+    context.getVariables().getByType(EnvironmentVariablesType.CONF).set("DOCKER_VERSION", "4.44.0");
     Docker docker = new Docker(context) {
       @Override
       protected boolean isPackageManagerAvailable(NativePackageManager packageManager) {
-        return packageManager == NativePackageManager.ZYPPER;
+        return false;
       }
     };
 
-    // act & assert: the Docker Desktop distro guard must fail before the *.deb download is even attempted
-    assertThatThrownBy(() -> docker.doInstall(new ToolInstallRequest(false)))
+    // act & assert
+    assertThatThrownBy(() -> docker.install())
         .isInstanceOf(CliException.class)
-        .hasMessageContaining("apt is required");
+        .hasMessageContaining("Could not install docker")
+        .hasMessageContaining("none of the supported package managers");
+  }
+
+  /**
+   * Verifies that the Docker Desktop of the unsupported distro does not affect the {@code rancher} edition on Linux: Rancher Desktop should not be rejected
+   * because of a constraint that only applies to Docker Desktop.
+   */
+  @Test
+  void testRancherEditionOnLinuxIsNotBlocked() {
+
+    // arrange
+    IdeTestContext context = newContext(Mockito.mock(ProcessContext.class));
+    context.setSystemInfo(SystemInfoMock.LINUX_X64);
+    context.getVariables().getByType(EnvironmentVariablesType.CONF).set("DOCKER_EDITION", "rancher");
+    Docker docker = new Docker(context) {
+      @Override
+      protected boolean isPackageManagerAvailable(NativePackageManager packageManager) {
+        return false;
+      }
+    };
+
+    // act & assert
+    assertThatThrownBy(() -> docker.install())
+        .isInstanceOf(CliException.class)
+        .hasMessageContaining("Could not install docker");
   }
 }

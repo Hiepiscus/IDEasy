@@ -608,8 +608,8 @@ class GlobalToolCommandletTest extends AbstractIdeContextTest {
   }
 
   /**
-   * Dummy {@link GlobalToolCommandlet} that declares a non-trivial edition via {@link #getEditionNames()} and resolves its version through the native
-   * package manager, for testing that a Linux installation reports a meaningful (non-placeholder) edition.
+   * Dummy {@link GlobalToolCommandlet} that declares a non-trivial edition via {@link #getEditionNames()} and resolves its version through the native package
+   * manager, for testing that a Linux installation reports a meaningful (non-placeholder) edition.
    */
   static class EditionResolvingToolCommandlet extends GlobalToolCommandlet {
 
@@ -654,8 +654,8 @@ class GlobalToolCommandletTest extends AbstractIdeContextTest {
   }
 
   /**
-   * Verifies that on Linux the installed edition is resolved via {@link GlobalToolCommandlet#getEditionNames()} — a meaningful edition
-   * {@code "mytool-pro"}, not the {@code this.tool} placeholder — and the version is read from the native package manager.
+   * Verifies that on Linux the installed edition is resolved via {@link GlobalToolCommandlet#getEditionNames()} — a meaningful edition {@code "mytool-pro"},
+   * not the {@code this.tool} placeholder — and the version is read from the native package manager.
    */
   @Test
   void testLinuxInstalledEditionResolvesThroughEditionNames() {
@@ -741,6 +741,7 @@ class GlobalToolCommandletTest extends AbstractIdeContextTest {
     // act & assert
     assertThatThrownBy(() -> tool.install())
         .isInstanceOf(CliException.class)
-        .hasMessageContaining("Could not install mytool on this system");
+        .hasMessageContaining("Could not install mytool")
+        .hasMessageContaining("no supported package manager (apt) is available");
   }
 }

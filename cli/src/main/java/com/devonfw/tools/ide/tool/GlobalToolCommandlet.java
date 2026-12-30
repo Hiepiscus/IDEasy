@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -248,10 +249,10 @@ public abstract class GlobalToolCommandlet extends AbstractToolCommandlet {
     }
     String edition = getConfiguredEdition();
     if (available.isEmpty()) {
-      return "Could not " + action.getAction() + " " + this.tool + " (edition " + edition + "): no supported "
+      return "Could not " + action.name().toLowerCase(Locale.ROOT) + " " + this.tool + " (edition " + edition + "): no supported "
           + "package manager (" + String.join(", ", declared) + ") is available";
     }
-    return "Could not " + action.getAction() + " " + this.tool + " (edition " + edition + "): the package manager ("
+    return "Could not " + action.name().toLowerCase(Locale.ROOT) + " " + this.tool + " (edition " + edition + "): the package manager ("
         + String.join(", ", declared) + ") failed and the tool is not currently installed";
   }
 
